@@ -89,7 +89,9 @@ class DatastoreModuleTest {
             .setIvSizeBytes(12)
             .setTagSizeBytes(16)
             .build(),
-        ),
+        )
+          .withRandomId()
+          .makePrimary(),
       )
       .build()
 
