@@ -26,7 +26,7 @@ class FavoriteSortExtensionsTest {
 
   @Test
   fun toQueryString_validSort_shouldTransformToQueryCorrectly() {
-    assertEquals(LoggedFavoriteSortOption.RECENTLY_ADDED.toQueryString(), CREATED_AT_DESC)
-    assertEquals(LoggedFavoriteSortOption.OLDEST_ADDED.toQueryString(), CREATED_AT_ASC)
+    assertEquals(CREATED_AT_DESC, LoggedFavoriteSortOption.RECENTLY_ADDED.toQueryString())
+    assertEquals(CREATED_AT_ASC, LoggedFavoriteSortOption.OLDEST_ADDED.toQueryString())
   }
 }

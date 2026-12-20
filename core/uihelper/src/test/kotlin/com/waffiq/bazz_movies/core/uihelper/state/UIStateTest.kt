@@ -35,7 +35,7 @@ class UIStateTest {
     val state: UIState<Unit> = UIState.Error(message = errorMessage)
     val expectedMessage = (state as UIState.Error).message
 
-    assertEquals(expectedMessage, errorMessage)
+    assertEquals(errorMessage, expectedMessage)
     assertNull(state.dataOrNull)
   }
 }

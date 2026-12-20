@@ -64,7 +64,7 @@ object Helper {
 
     assertFalse(collectedData.isEmpty())
     assertTrue(collectedData.contains(expected))
-    assertEquals(liveData.value, expected)
+    assertEquals(expected, liveData.value)
 
     verifyBlock()
   }

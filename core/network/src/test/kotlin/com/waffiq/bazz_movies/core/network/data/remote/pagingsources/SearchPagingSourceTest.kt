@@ -104,7 +104,7 @@ class SearchPagingSourceTest {
 
       if (result is PagingSource.LoadResult.Error) {
         assertTrue(result.throwable is Exception)
-        assertEquals(result.throwable.message, "Response data is null")
+        assertEquals("Response data is null", result.throwable.message)
       } else {
         fail("Expected LoadResult.Error but got $result")
       }

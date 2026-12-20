@@ -76,7 +76,7 @@ class CollectionPartsAdapterTest : BaseAdapterTest() {
       adapter.onBindViewHolder(viewHolder, index)
       viewHolder.bind(PartsItem())
 
-      assertEquals(adapter.itemCount, 0)
+      assertEquals(0, adapter.itemCount)
     }
   }
 

@@ -9,7 +9,7 @@ class MediaTypeTest {
 
   @Test
   fun fromValue_withValidValue_returnsCorrectly() {
-    assertEquals(fromValue("person"), MediaType.PERSON)
+    assertEquals(MediaType.PERSON, fromValue("person"))
     assertNotNull(fromValue(null))
     assertNotNull(fromValue("unknown"))
   }

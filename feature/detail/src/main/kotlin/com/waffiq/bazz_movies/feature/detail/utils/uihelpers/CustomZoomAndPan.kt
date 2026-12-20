@@ -50,12 +50,8 @@ class CustomZoomAndPan(
     messageDigest.update("custom_zoom_pan_${zoomFactor}_$biasX".toByteArray(Charsets.UTF_8))
   }
 
-  override fun equals(other: Any?): Boolean {
-    if (other is CustomZoomAndPan) {
-      return zoomFactor == other.zoomFactor && biasX == other.biasX
-    }
-    return false
-  }
+  override fun equals(other: Any?): Boolean =
+    other is CustomZoomAndPan && zoomFactor == other.zoomFactor && biasX == other.biasX
 
   override fun hashCode(): Int = zoomFactor.hashCode() * 31 + biasX.hashCode()
 

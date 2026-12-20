@@ -116,7 +116,7 @@ class LocalDatabaseViewModelTest : BaseMediaDetailViewModelTest() {
 
       // should return true
       assertNotNull(viewModel.uiState.value.mediaStateResult)
-      assertEquals(viewModel.uiState.value.mediaStateResult?.isFavorite ?: false, true)
+      assertEquals(true, viewModel.uiState.value.mediaStateResult?.isFavorite ?: false)
 
       // call
       viewModel.consumeMediaStateResult()

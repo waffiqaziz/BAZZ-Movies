@@ -83,7 +83,7 @@ class SharedDBViewModelTest {
         viewModel.insertToDB(favorite)
       }
 
-      assertEquals(results.size, 1)
+      assertEquals(1, results.size)
       assertEquals(results[0], dbResult)
       coVerify { localDatabaseUseCase.insertToDB(favorite) }
     }
@@ -163,7 +163,7 @@ class SharedDBViewModelTest {
       operation()
     }
 
-    assertEquals(results.size, 1)
+    assertEquals(1, results.size)
     assertEquals(results[0], dbResult)
 
     verification()

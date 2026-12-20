@@ -223,7 +223,7 @@ class DetailUIManager(
     binding.apply {
       tvTitle.text = tvTitle.context.titleHandler(dataExtra)
       tvMediaType.text = dataExtra.mediaType.uppercase()
-      tvYearReleased.text = tvYearReleased.context.dateOf(dataExtra)
+      tvYearReleased.text = dateOf(dataExtra)
     }
     adapterGenre.setGenre(dataExtra.listGenreIds ?: emptyList())
 

@@ -58,13 +58,7 @@ class DatastoreModuleTest {
   fun tearDown() = runBlocking { closeStores() }
 
   private fun newAead(): Aead =
-    KeysetHandle.newBuilder()
-      .addEntry(
-        KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
-          .withRandomId()
-          .makePrimary(),
-      )
-      .build()
+    KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
       .getPrimitive(RegistryConfiguration.get(), Aead::class.java)
 
   private fun newStore(withAead: Aead = aead): DataStore<Preferences> {
@@ -88,20 +82,14 @@ class DatastoreModuleTest {
   }
 
   private fun freshKeyset(): KeysetHandle =
-    KeysetHandle.newBuilder()
-      .addEntry(
-        KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
-          .withRandomId()
-          .makePrimary(),
-      )
-      .build()
+    KeysetHandle.generateNew(PredefinedAeadParameters.AES256_GCM)
 
   private fun seedStaleState() {
     context.getSharedPreferences(DatastoreModule.PREFERENCE_FILE_NAME, Context.MODE_PRIVATE)
       .edit().putString("stale", "x").commit()
     encryptedFile().apply {
-      parentFile?.mkdirs()
-      writeText("stale")
+        parentFile?.mkdirs();
+        writeText("stale")
     }
   }
 

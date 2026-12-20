@@ -19,12 +19,7 @@ object AgeRatingHelper {
 
   private fun getTransformAgeRatingMovie(data: MovieDetail?, region: String): String {
     // return early if data is null
-    if (data == null ||
-      data.releaseDates == null ||
-      data.releaseDates.listReleaseDatesItem == null
-    ) {
-      return ""
-    }
+    if (data?.releaseDates?.listReleaseDatesItem == null) return ""
 
     val releaseDatesItems = data.releaseDates.listReleaseDatesItem
 

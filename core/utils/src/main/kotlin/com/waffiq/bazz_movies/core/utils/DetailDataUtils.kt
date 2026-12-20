@@ -187,7 +187,7 @@ object DetailDataUtils {
    *
    * @return date if available, otherwise a fallback text.
    */
-  fun Context.dateOf(item: Dateable): String =
+  fun dateOf(item: Dateable): String =
     formatDate(item.displayDate?.takeIf { it.isValidDate() }, "yyyy-MM-dd")
 
   /**

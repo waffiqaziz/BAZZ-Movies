@@ -36,7 +36,7 @@ class RepositoryTestHelperTest {
   @Test
   fun networkResultError_whenAccessed_shouldContainCorrectMessage() {
     val error = RepositoryTestHelper.networkResultError
-    assertEquals(error.message, "Error occurred")
+    assertEquals("Error occurred", error.message)
   }
 
   @Test

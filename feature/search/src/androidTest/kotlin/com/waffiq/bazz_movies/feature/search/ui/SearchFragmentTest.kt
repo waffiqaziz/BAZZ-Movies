@@ -171,7 +171,7 @@ class SearchFragmentTest : BaseSearchFragmentTest() {
         val recyclerView = view as RecyclerView
         assertTrue(recyclerView.layoutManager is LinearLayoutManager)
         val layoutManager = recyclerView.layoutManager as LinearLayoutManager
-        assertEquals(layoutManager.orientation, LinearLayoutManager.VERTICAL)
+        assertEquals(LinearLayoutManager.VERTICAL, layoutManager.orientation)
       }
   }
 

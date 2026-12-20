@@ -5,7 +5,7 @@ import kotlinx.serialization.Serializable
 /**
  * The data that gets hashed to produce [DatabaseBackup.checksum].
  *
- * This is identical to [DatabaseBackup] but without the [checksum] field, because
+ * This is identical to [DatabaseBackup] but without *checksum* field, because
  * u can't include a hash of a file inside the file you're hashing. We serialize
  * this object to JSON, hash it, and store the result in [DatabaseBackup.checksum].
  *
