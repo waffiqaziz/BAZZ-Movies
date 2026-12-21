@@ -10,19 +10,19 @@ class LegacyGenreMapperTest {
   @Test
   fun namesToIds_validString_retunrsStringOfId() {
     val result = namesToIds("Action, Unknown, \"\", Animation")
-    assertEquals(result, listOf(28, 16))
+    assertEquals(listOf(28, 16), result)
   }
 
   @Test
   fun namesToIds_empty_retunrsEmpty() {
     val result = namesToIds("")
-    assertEquals(result, listOf<Int>())
+    assertEquals(listOf<Int>(), result)
   }
 
   @Test
   fun namesToIdString_validString_retunrsStringOfId() {
     val result = namesToIdString("Action, Adventure, Animation")
-    assertEquals(result, "28,12,16")
+    assertEquals("28,12,16", result)
   }
 
   @Test

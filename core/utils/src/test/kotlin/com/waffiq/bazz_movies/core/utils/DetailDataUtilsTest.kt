@@ -325,7 +325,7 @@ class DetailDataUtilsTest {
 
   @Test
   fun dateOf_whenAllDateFieldAvailable_returnsReleaseDate() {
-    val data = context.dateOf(MediaItem(releaseDate = "2023-05-15", firstAirDate = "2010-10-10"))
+    val data = dateOf(MediaItem(releaseDate = "2023-05-15", firstAirDate = "2010-10-10"))
     assertEquals("May 15, 2023", data)
   }
 
@@ -335,35 +335,35 @@ class DetailDataUtilsTest {
     val rawDate = "2023-05-15"
 
     // all date is null
-    val data1 = context.dateOf(MediaItem())
+    val data1 = dateOf(MediaItem())
     assertEquals("", data1)
 
     // releaseDate is null
-    val data2 = context.dateOf(MediaItem(firstAirDate = rawDate))
+    val data2 = dateOf(MediaItem(firstAirDate = rawDate))
     assertEquals(formattedDate, data2)
 
     // releaseDate is empty
-    val data3 = context.dateOf(MediaItem(releaseDate = "", firstAirDate = rawDate))
+    val data3 = dateOf(MediaItem(releaseDate = "", firstAirDate = rawDate))
     assertEquals(formattedDate, data3)
 
     // releaseDate is blank
-    val data4 = context.dateOf(MediaItem(releaseDate = " ", firstAirDate = rawDate))
+    val data4 = dateOf(MediaItem(releaseDate = " ", firstAirDate = rawDate))
     assertEquals(formattedDate, data4)
 
     // firstAirDate is null
-    val data5 = context.dateOf(MediaItem(firstAirDate = rawDate))
+    val data5 = dateOf(MediaItem(firstAirDate = rawDate))
     assertEquals(formattedDate, data5)
 
     // firstAirDate is empty
-    val data6 = context.dateOf(MediaItem(firstAirDate = "", releaseDate = rawDate))
+    val data6 = dateOf(MediaItem(firstAirDate = "", releaseDate = rawDate))
     assertEquals(formattedDate, data6)
 
     // firstAirDate is blank
-    val data7 = context.dateOf(MediaItem(firstAirDate = " ", releaseDate = rawDate))
+    val data7 = dateOf(MediaItem(firstAirDate = " ", releaseDate = rawDate))
     assertEquals(formattedDate, data7)
 
     // invalid date
-    val data8 = context.dateOf(MediaItem(firstAirDate = " ", releaseDate = "2023-e05-15"))
+    val data8 = dateOf(MediaItem(firstAirDate = " ", releaseDate = "2023-e05-15"))
     assertEquals("", data8)
   }
 

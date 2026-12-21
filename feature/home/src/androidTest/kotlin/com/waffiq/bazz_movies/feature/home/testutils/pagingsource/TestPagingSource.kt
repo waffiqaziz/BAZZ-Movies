@@ -4,6 +4,7 @@ import androidx.paging.PagingSource
 import androidx.paging.PagingState
 import com.waffiq.bazz_movies.core.model.media.MediaItem
 import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 class TestPagingSource(
   private val items: List<MediaItem>,
@@ -11,7 +12,7 @@ class TestPagingSource(
 ) : PagingSource<Int, MediaItem>() {
 
   override suspend fun load(params: LoadParams<Int>): LoadResult<Int, MediaItem> {
-    delay(100)
+    delay(100.milliseconds)
     return if (shouldError) {
       LoadResult.Error(RuntimeException("Fake network error"))
     } else {

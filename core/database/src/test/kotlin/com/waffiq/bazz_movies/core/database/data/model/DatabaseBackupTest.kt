@@ -32,9 +32,9 @@ class DatabaseBackupTest {
     )
 
     assertEquals(databaseBackup.favorites[0], favorite)
-    assertEquals(databaseBackup.version, 1)
-    assertEquals(databaseBackup.appVersion, "")
-    assertEquals(databaseBackup.createdAt, 123123)
+    assertEquals(1, databaseBackup.version)
+    assertEquals("", databaseBackup.appVersion)
+    assertEquals(123123, databaseBackup.createdAt)
   }
 
   @Test
@@ -46,6 +46,6 @@ class DatabaseBackupTest {
       createdAt = 43232,
     )
 
-    assertEquals(databaseBackup.appVersion, "1.5.0")
+    assertEquals("1.5.0", databaseBackup.appVersion)
   }
 }

@@ -12,7 +12,7 @@ class MediaStateResponseTest {
   fun mediaStateResponse_withValidValues_setsPropertiesCorrectly() {
     val data = mediaStateResponse
     assertEquals(data.ratedResponse, ratedResponse)
-    assertEquals(data.id, 453)
+    assertEquals(453, data.id)
     assertTrue(data.favorite)
     assertTrue(data.watchlist)
   }

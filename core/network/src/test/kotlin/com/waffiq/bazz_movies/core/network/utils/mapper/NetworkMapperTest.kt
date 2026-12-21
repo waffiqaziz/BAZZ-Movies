@@ -35,7 +35,7 @@ class NetworkMapperTest {
 
   @Test
   fun toMediaAccount_withValidMediaTypes_returnsCorrectParams() {
-    assertEquals(MediaType.MOVIE.toMediaAccount, "movies")
-    assertEquals(MediaType.TV.toMediaAccount, "tv")
+    assertEquals("movies", MediaType.MOVIE.toMediaAccount)
+    assertEquals("tv", MediaType.TV.toMediaAccount)
   }
 }

@@ -10,7 +10,7 @@ class RatedResponseTest {
   @Test
   fun mediaStateResponse_withValidValues_setsPropertiesCorrectly() {
     val data = ratedResponse
-    assertEquals(data.value, 5.0)
+    assertEquals(5.0, data.value)
 
     val data2 = RatedResponse.Unrated
     assertSame(RatedResponse.Unrated, data2)

@@ -91,7 +91,7 @@ class PersonActivityTest : BasePersonActivityTest() {
 
       // assert that PersonActivity is NOT resumed (means it was finished)
       assertTrue(resumedActivities.none { it is PersonActivity })
-      assertEquals(scenario.state, Lifecycle.State.DESTROYED)
+      assertEquals(Lifecycle.State.DESTROYED, scenario.state)
     }
   }
 
