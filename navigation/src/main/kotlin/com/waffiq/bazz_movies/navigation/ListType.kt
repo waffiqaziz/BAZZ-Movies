@@ -19,7 +19,7 @@ enum class ListType {
   UPCOMING,
   ;
 
-    fun shouldUpdateBackdrop() =
+  fun shouldUpdateBackdrop() =
     when (this) {
       BY_GENRE -> false
       RECOMMENDATION -> false

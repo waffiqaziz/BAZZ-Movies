@@ -16,7 +16,7 @@ class LegacyGenreMapperTest {
   @Test
   fun namesToIds_empty_retunrsEmpty() {
     val result = namesToIds("")
-    assertEquals(result, listOf<Int>())
+    assertEquals(result, emptyList<Int>())
   }
 
   @Test

@@ -76,10 +76,10 @@ object DatastoreModule {
     try {
       keysetFactory(context)
     } catch (_: GeneralSecurityException) {
-      reset(context);
+      reset(context)
       keysetFactory(context)
     } catch (_: IOException) {
-      reset(context);
+      reset(context)
       keysetFactory(context)
     }
 

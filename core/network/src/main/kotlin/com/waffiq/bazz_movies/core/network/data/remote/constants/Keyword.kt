@@ -24,7 +24,7 @@ enum class Keyword(val id: String) {
   LGBT("158718"),
   ;
 
-    companion object {
+  companion object {
     fun List<Keyword>.toKeywordQuery() = joinToString("|") { it.id }
 
     val STRICT_KEYWORDS = listOf(

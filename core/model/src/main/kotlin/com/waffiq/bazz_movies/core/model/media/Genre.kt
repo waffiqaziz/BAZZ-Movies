@@ -31,7 +31,7 @@ enum class Genre(val id: Int, val mediaTypes: Set<MediaType>) {
   WESTERN(37, setOf(MediaType.MOVIE, MediaType.TV)),
   ;
 
-    companion object {
+  companion object {
     private val byId: Map<Int, Genre> = entries.associateBy { it.id }
     fun fromId(id: Int): Genre? = byId[id]
 
