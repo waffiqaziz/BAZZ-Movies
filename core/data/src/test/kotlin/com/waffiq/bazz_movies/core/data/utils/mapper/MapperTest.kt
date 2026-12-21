@@ -14,7 +14,7 @@ class MapperTest {
       statusMessage = "success",
     )
     val postFavoriteWatchlist = postFavoriteWatchlistResponse.toPostFavoriteWatchlist()
-    assertEquals(postFavoriteWatchlist.statusCode, 200)
-    assertEquals(postFavoriteWatchlist.statusMessage, "success")
+    assertEquals(200, postFavoriteWatchlist.statusCode)
+    assertEquals("success", postFavoriteWatchlist.statusMessage)
   }
 }

@@ -53,7 +53,7 @@ class CustomSnapHelperTest {
 
     // verify that the distances array is not null and has 2 elements (x and y distances)
     assertNotNull(distances)
-    assertEquals(distances?.size, 2)
+    assertEquals(2, distances?.size)
 
     // verify that the offset is applied to the x-distance
     val expectedXDistance = 0 - defaultOffset
@@ -68,8 +68,8 @@ class CustomSnapHelperTest {
     val distances = snapHelper.calculateDistanceToFinalSnap(layoutManager, targetView)
 
     assertNotNull(distances)
-    assertEquals(distances?.size, 2)
-    assertEquals(distances?.get(0), 0)
+    assertEquals(2, distances?.size)
+    assertEquals(0, distances?.get(0))
   }
 
   @Test
@@ -81,7 +81,7 @@ class CustomSnapHelperTest {
     val distances = snapHelper.calculateDistanceToFinalSnap(layoutManager, targetView)
 
     assertNotNull(distances)
-    assertEquals(distances?.size, 2)
+    assertEquals(2, distances?.size)
 
     val expectedXDistance = 0 - customOffset
     assertEquals(distances?.get(0), expectedXDistance)
@@ -104,7 +104,7 @@ class CustomSnapHelperTest {
     val distances = snapHelper.calculateDistanceToFinalSnap(layoutManager, lastItem)
 
     assertNotNull(distances)
-    assertEquals(distances?.size, 2)
+    assertEquals(2, distances?.size)
     val expectedXDistance = 0 - defaultOffset
     assertEquals(distances?.get(0), expectedXDistance)
   }

@@ -55,6 +55,6 @@ object DateFormatter {
 
   internal fun formatDate(input: String?, pattern: String): String {
     val parsedDate = parseDate(input, pattern) ?: return ""
-    return SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(parsedDate)
+    return SimpleDateFormat("MMM dd, yyyy", Locale.US).format(parsedDate)
   }
 }

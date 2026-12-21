@@ -46,14 +46,14 @@ class HelpersTest {
   @Config(sdk = [Build.VERSION_CODES.Q])
   fun justifyTextView_onAndroidQAndAbove_setsLineBreakerJustification() {
     justifyTextView(textView)
-    assertEquals(textView.justificationMode, LineBreaker.JUSTIFICATION_MODE_INTER_WORD)
+    assertEquals(LineBreaker.JUSTIFICATION_MODE_INTER_WORD, textView.justificationMode)
   }
 
   @Test
   @Config(sdk = [Build.VERSION_CODES.O, Build.VERSION_CODES.P])
   fun justifyTextView_onAndroidOToP_setsLayoutJustification() {
     justifyTextView(textView)
-    assertEquals(textView.justificationMode, Layout.JUSTIFICATION_MODE_INTER_WORD)
+    assertEquals(Layout.JUSTIFICATION_MODE_INTER_WORD, textView.justificationMode)
   }
 
   @Test
@@ -169,6 +169,6 @@ class HelpersTest {
   @Test
   fun animFadeOutLong_returnsAnimationWithCorrectDuration() {
     val animation = animFadeOutLong(context)
-    assertEquals(animation.duration, DEBOUNCE_VERY_LONG)
+    assertEquals(DEBOUNCE_VERY_LONG, animation.duration)
   }
 }

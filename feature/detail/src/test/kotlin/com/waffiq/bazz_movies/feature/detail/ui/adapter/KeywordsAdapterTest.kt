@@ -76,7 +76,7 @@ class KeywordsAdapterTest : BaseAdapterTest() {
       adapter.onBindViewHolder(viewHolder, index)
       viewHolder.bind(MediaKeywordsItem())
 
-      assertEquals(adapter.itemCount, 0)
+      assertEquals(0, adapter.itemCount)
     }
   }
 

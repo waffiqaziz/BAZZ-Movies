@@ -13,6 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 class PagingFlowHelperUnitTest {
 
@@ -107,7 +108,7 @@ class PagingFlowHelperUnitTest {
       // A flow that never completes, simulates a real paging source
       val continuousFlow = flow {
         emit(PagingData.from(fakeItems))
-        delay(Long.MAX_VALUE) // never completes
+        delay(Long.MAX_VALUE.milliseconds) // never completes
       }
 
       testPagingFlowCancelRemaining(

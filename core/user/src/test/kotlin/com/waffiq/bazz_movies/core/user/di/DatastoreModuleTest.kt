@@ -12,7 +12,7 @@ import com.google.crypto.tink.Aead
 import com.google.crypto.tink.KeysetHandle
 import com.google.crypto.tink.RegistryConfiguration
 import com.google.crypto.tink.aead.AeadConfig
-import com.google.crypto.tink.aead.PredefinedAeadParameters
+import com.google.crypto.tink.aead.AesGcmParameters
 import com.google.crypto.tink.integration.android.AndroidKeysetManager
 import io.mockk.every
 import io.mockk.mockk
@@ -58,14 +58,7 @@ class DatastoreModuleTest {
   fun tearDown() = runBlocking { closeStores() }
 
   private fun newAead(): Aead =
-    KeysetHandle.newBuilder()
-      .addEntry(
-        KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
-          .withRandomId()
-          .makePrimary(),
-      )
-      .build()
-      .getPrimitive(RegistryConfiguration.get(), Aead::class.java)
+    freshKeyset().getPrimitive(RegistryConfiguration.get(), Aead::class.java)
 
   private fun newStore(withAead: Aead = aead): DataStore<Preferences> {
     val job = Job().also { jobs += it }
@@ -88,9 +81,15 @@ class DatastoreModuleTest {
   }
 
   private fun freshKeyset(): KeysetHandle =
-    KeysetHandle.newBuilder()
+    KeysetHandle.Builder()
       .addEntry(
-        KeysetHandle.generateEntryFromParameters(PredefinedAeadParameters.AES256_GCM)
+        KeysetHandle.generateEntryFromParameters(
+          AesGcmParameters.builder()
+            .setKeySizeBytes(32)
+            .setIvSizeBytes(12)
+            .setTagSizeBytes(16)
+            .build(),
+        )
           .withRandomId()
           .makePrimary(),
       )

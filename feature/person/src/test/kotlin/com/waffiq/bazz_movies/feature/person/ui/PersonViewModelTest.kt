@@ -16,6 +16,7 @@ import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Test
+import kotlin.time.Duration.Companion.milliseconds
 
 class PersonViewModelTest : BasePersonViewModelTest() {
 
@@ -89,7 +90,7 @@ class PersonViewModelTest : BasePersonViewModelTest() {
       val secondPerson = mockDetailPerson.copy(id = secondPersonId, name = "Jane Doe")
 
       val firstPersonFlow = flow<Outcome<DetailPerson>> {
-        delay(1_000)
+        delay(1000.milliseconds)
         emit(Outcome.Success(mockDetailPerson))
       }
 
