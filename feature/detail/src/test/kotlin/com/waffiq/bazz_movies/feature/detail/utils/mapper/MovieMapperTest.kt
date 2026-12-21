@@ -145,10 +145,10 @@ class MovieMapperTest {
   @Test
   fun toDetailMovie_withNullMappingResults_returnsDetailMovieWithDefaults() {
     val detailMovieResponse = DetailMovieResponse(
-      genres = listOf(),
-      productionCountries = listOf(),
-      spokenLanguages = listOf(),
-      productionCompanies = listOf(),
+      genres = emptyList(),
+      productionCountries = emptyList(),
+      spokenLanguages = emptyList(),
+      productionCompanies = emptyList(),
     )
 
     val detailMovie: MovieDetail = detailMovieResponse.toDetailMovie()

@@ -10,7 +10,7 @@ enum class Region(val codeCountry: String) {
   THAILAND("TH"),
   ;
 
-    companion object {
+  companion object {
     fun List<Region>.toRegionQuery() = joinToString("|") { it.codeCountry }
   }
 }

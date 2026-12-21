@@ -35,10 +35,10 @@ class FavoriteLocalDatabaseRepositoryImplTest {
 
   @Before
   fun setUp() {
-    every { localDataSource.getFavoriteMovies } returns flowOf(listOf())
-    every { localDataSource.getFavoriteTv } returns flowOf(listOf())
-    every { localDataSource.getWatchlistMovies } returns flowOf(listOf())
-    every { localDataSource.getWatchlistTv } returns flowOf(listOf())
+    every { localDataSource.getFavoriteMovies } returns flowOf(emptyList())
+    every { localDataSource.getFavoriteTv } returns flowOf(emptyList())
+    every { localDataSource.getWatchlistMovies } returns flowOf(emptyList())
+    every { localDataSource.getWatchlistTv } returns flowOf(emptyList())
     repository = FavoriteLocalDatabaseRepositoryImpl(localDataSource)
   }
 

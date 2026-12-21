@@ -298,8 +298,8 @@ class TvMapperTest {
   @Test
   fun toCredits_itemEmpty_returnsNull() {
     val result = AggregateCreditsResponse(
-      cast = listOf<TvCastResponseItem>(),
-      crew = listOf<TvCrewResponseItem>(),
+      cast = emptyList(),
+      crew = emptyList(),
     ).toCredits()
 
     assertEquals(emptyList<MediaCastItem>(), result.cast)

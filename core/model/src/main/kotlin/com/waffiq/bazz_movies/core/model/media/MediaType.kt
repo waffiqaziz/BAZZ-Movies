@@ -7,7 +7,7 @@ enum class MediaType {
   PERSON,
   ;
 
-    companion object {
+  companion object {
     private val byValue: Map<String, MediaType> = entries.associateBy { it.value }
 
     /**

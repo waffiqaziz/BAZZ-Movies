@@ -40,7 +40,7 @@ enum class GenreV1(val id: Int, val genreName: String) {
   WESTERN(37, "Western"),
   ;
 
-    companion object {
+  companion object {
     private val byName = entries.associateBy { it.genreName.lowercase() }
     fun fromName(name: String): GenreV1? = byName[name.trim().lowercase()]
   }

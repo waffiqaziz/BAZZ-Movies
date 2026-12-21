@@ -24,5 +24,5 @@ enum class ListViewMode(
   DETAILED(view_detailed, view_detailed_desc, ic_list, 1),
   ;
 
-    val isDetailed get() = this == DETAILED
+  val isDetailed get() = this == DETAILED
 }

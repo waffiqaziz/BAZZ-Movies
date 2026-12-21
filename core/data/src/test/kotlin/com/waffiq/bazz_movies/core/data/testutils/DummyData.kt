@@ -72,7 +72,7 @@ object DummyData {
     firstAirDate = "",
     overview = "Overview",
     originalLanguage = "",
-    listGenreIds = listOf(),
+    listGenreIds = emptyList(),
     posterPath = "Poster",
     backdropPath = "Backdrop",
     mediaType = MOVIE_MEDIA_TYPE,
@@ -87,7 +87,7 @@ object DummyData {
     video = false,
     title = "title",
     releaseDate = "release date",
-    originCountry = listOf(),
+    originCountry = emptyList(),
   )
 
   val tvMediaItem = movieMediaItem.copy(mediaType = TV_MEDIA_TYPE)

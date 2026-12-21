@@ -33,7 +33,7 @@ enum class Genre(val id: String) {
   WAR_POLITICS("10768"),
   ;
 
-    companion object {
+  companion object {
 
     // fun fromId(id: String): Genre? {
     //   return entries.find { it.id == id }

@@ -267,7 +267,7 @@ class SearchViewModelTest {
 
   @Test
   fun setFilters_setAsPerson_setPersonType() {
-    searchViewModel.setFilters(setOf())
+    searchViewModel.setFilters(emptySet())
     assertEquals(setOf(MediaType.MULTI), searchViewModel.selectedFilters.value)
   }
 
