@@ -7,7 +7,7 @@ ndkVersion = "28.2.13676358"
 
 # App Version
 versionCode = "43"
-versionName = "1.7.1-dev"
+versionName = "1.8.0"
 
 # Plugin Versions
 agp = "9.5.3"
